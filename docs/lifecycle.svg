@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="572" viewBox="0 0 960 572"><title>Draft requests can be edited and submitted. Finance approves within budget or rejects with a reason.</title><defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#81d8c3"/></marker></defs><rect width="960" height="572" rx="18" fill="#09262e"/><g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="44" text-anchor="start" font-size="19" fill="#bcf291" font-weight="700">03   /   REQUEST LIFECYCLE</text>
+<rect x="260" y="76" width="440" height="80" rx="13" fill="#13373d" stroke="#77e2c4" />
+<text x="480" y="108" text-anchor="middle" font-size="21" fill="#77e2c4" font-weight="700">Draft</text>
+<text x="480" y="135" text-anchor="middle" font-size="17" fill="#c4d8d9" font-weight="400">Created manually or through MCP</text>
+<path d="M700 116H805V193H636V160" stroke="#81d8c3" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<text x="820" y="161" text-anchor="start" font-size="17" fill="#c4d8d9" font-weight="400">Save edits</text>
+<path d="M480 156V233" stroke="#81d8c3" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<text x="462" y="201" text-anchor="end" font-size="18" fill="#c4d8d9" font-weight="400">Submit within budget</text>
+<rect x="260" y="236" width="440" height="80" rx="13" fill="#13373d" stroke="#77e2c4" />
+<text x="480" y="268" text-anchor="middle" font-size="21" fill="#77e2c4" font-weight="700">Pending</text>
+<text x="480" y="295" text-anchor="middle" font-size="17" fill="#c4d8d9" font-weight="400">Awaiting finance review · No funds reserved</text>
+<path d="M480 316V349H251V417" stroke="#81d8c3" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<path d="M480 316V349H709V417" stroke="#81d8c3" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<rect x="70" y="364" width="820" height="31" fill="#09262e"/><text x="251" y="386" text-anchor="middle" font-size="18" fill="#f4faf9" font-weight="600">Approve within current budget</text>
+<text x="709" y="386" text-anchor="middle" font-size="18" fill="#f4faf9" font-weight="600">Reject with a reason</text>
+<rect x="39" y="420" width="424" height="80" rx="13" fill="#13373d" stroke="#bcf291" />
+<text x="251" y="452" text-anchor="middle" font-size="21" fill="#bcf291" font-weight="700">Approved</text>
+<text x="251" y="479" text-anchor="middle" font-size="17" fill="#c4d8d9" font-weight="400">Budget committed · PDF available</text>
+<rect x="497" y="420" width="424" height="80" rx="13" fill="#13373d" stroke="#ffac98" />
+<text x="709" y="452" text-anchor="middle" font-size="21" fill="#ffac98" font-weight="700">Rejected</text>
+<text x="709" y="479" text-anchor="middle" font-size="17" fill="#c4d8d9" font-weight="400">No budget used · No PDF</text>
+<text x="480" y="543" text-anchor="middle" font-size="18" fill="#c4d8d9" font-weight="400">If the budget check fails at approval, the request stays pending.</text>
+</g></svg>

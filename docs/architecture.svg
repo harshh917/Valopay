@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="674" viewBox="0 0 960 674"><title>The dashboard and MCP tools share a ledger backed by SQLite. Only approved orders can generate PDFs.</title><defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#81d8c3"/></marker></defs><rect width="960" height="674" rx="18" fill="#09262e"/><g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="44" text-anchor="start" font-size="19" fill="#bcf291" font-weight="700">01   /   SYSTEM ARCHITECTURE</text>
+<rect x="42" y="72" width="408" height="80" rx="13" fill="#13373d" stroke="#77e2c4" />
+<text x="246" y="104" text-anchor="middle" font-size="21" fill="#77e2c4" font-weight="700">Browser dashboard</text>
+<text x="246" y="131" text-anchor="middle" font-size="17" fill="#c4d8d9" font-weight="400">Employee requests and finance reviews</text>
+<rect x="510" y="72" width="408" height="80" rx="13" fill="#13373d" stroke="#77e2c4" />
+<text x="714" y="104" text-anchor="middle" font-size="21" fill="#77e2c4" font-weight="700">Claude or another MCP client</text>
+<text x="714" y="131" text-anchor="middle" font-size="17" fill="#c4d8d9" font-weight="400">Structured vendor quote</text>
+<path d="M246 152V211" stroke="#81d8c3" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<path d="M714 152V211" stroke="#81d8c3" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<text x="265" y="187" text-anchor="start" font-size="17" fill="#c4d8d9" font-weight="400">JSON over HTTP</text>
+<text x="733" y="187" text-anchor="start" font-size="17" fill="#c4d8d9" font-weight="400">HTTP or stdio</text>
+<rect x="42" y="214" width="408" height="80" rx="13" fill="#13373d" stroke="#77e2c4" />
+<text x="246" y="246" text-anchor="middle" font-size="21" fill="#77e2c4" font-weight="700">Express API</text>
+<text x="246" y="273" text-anchor="middle" font-size="17" fill="#c4d8d9" font-weight="400">Read, edit, submit and review</text>
+<rect x="510" y="214" width="408" height="80" rx="13" fill="#13373d" stroke="#77e2c4" />
+<text x="714" y="246" text-anchor="middle" font-size="21" fill="#77e2c4" font-weight="700">MCP tools</text>
+<text x="714" y="273" text-anchor="middle" font-size="17" fill="#c4d8d9" font-weight="400">Create drafts and read budgets</text>
+<path d="M246 294V320H480V351" stroke="#81d8c3" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<path d="M714 294V320H480" stroke="#81d8c3" stroke-width="2.5" fill="none"/>
+<rect x="180" y="355" width="600" height="80" rx="13" fill="#13373d" stroke="#bcf291" />
+<text x="480" y="387" text-anchor="middle" font-size="21" fill="#bcf291" font-weight="700">Shared ledger</text>
+<text x="480" y="414" text-anchor="middle" font-size="17" fill="#c4d8d9" font-weight="400">Validate fields, compute totals and enforce transitions</text>
+<path d="M480 435V475" stroke="#81d8c3" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<rect x="180" y="478" width="600" height="80" rx="13" fill="#13373d" stroke="#77e2c4" />
+<text x="480" y="510" text-anchor="middle" font-size="21" fill="#77e2c4" font-weight="700">SQLite</text>
+<text x="480" y="537" text-anchor="middle" font-size="17" fill="#c4d8d9" font-weight="400">Unique quote reference, order payload and activity history</text>
+<rect x="42" y="587" width="876" height="60" rx="13" fill="#12383c" stroke="#396267" />
+<text x="480" y="624" text-anchor="middle" font-size="18" fill="#f4faf9" font-weight="600">Approved PDF download     ·     Browser → Express → Approved record → PDFKit → Browser</text>
+</g></svg>

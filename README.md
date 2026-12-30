@@ -41,25 +41,7 @@ Start with the seeded Engineering balance of **₹4,00,000**. This example follo
 
 The two entry points share the same [ledger](ledger.js). An MCP client supplies structured fields. The web app handles editing, submission, review and download. The server itself does not call a language model or parse uploaded quotes.
 
-```mermaid
-flowchart TB
-    U["Employee or finance"] --> UI["Browser dashboard"]
-    UI -->|"JSON over HTTP"| API["Express routes"]
-    Q["Vendor quote"] --> C["Claude or another MCP client"]
-    C -->|"Streamable HTTP"| M["POST /mcp"]
-    C -->|"Local process"| S["stdio server"]
-    M --> T["MCP tools"]
-    S --> T
-    T -->|"Draft or read budgets"| L["Ledger: validation, totals and transitions"]
-    API -->|"Read or change requests"| L
-    L <-->|"Orders and history"| DB[("SQLite")]
-    API -->|"Approved order only"| P["PDFKit"]
-    P -->|"A4 purchase order"| UI
-    classDef core fill:#103238,stroke:#49c7aa,color:#ffffff
-    classDef output fill:#c2f291,stroke:#549662,color:#103238
-    class L,T core
-    class DB,P output
-```
+![The dashboard and MCP tools share a ledger backed by SQLite. Only approved orders can generate PDFs.](docs/architecture.svg)
 
 | Component | Responsibility |
 | --- | --- |
@@ -72,48 +54,13 @@ flowchart TB
 
 ### From Claude to a signed-off order
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant C as MCP client
-    participant V as ValoPay
-    participant D as SQLite
-    participant E as Employee
-    participant F as Finance
-    C->>V: create_purchase_request with quote fields
-    V->>D: Validate and insert Draft
-    V-->>C: PR number, status, total and available INR
-    E->>V: GET /api
-    V-->>E: Orders, budgets and current versions
-    E->>V: Submit edited fields with id and version
-    V->>D: Check budget and write Pending
-    F->>V: Approve with id and version
-    V->>D: BEGIN IMMEDIATE and read latest orders
-    alt Current version, pending and enough funds
-        V->>D: Write Approved and history, then COMMIT
-        V-->>F: Approved record
-        F->>V: GET /po/1010
-        V-->>F: PDF generated from stored data
-    else Stale, unavailable or over budget
-        V->>D: ROLLBACK
-        V-->>F: HTTP 400 with reason
-    end
-```
+![How quote AC-291 becomes a purchase order, including approval checks and rollback.](docs/data-flow.svg)
 
 For manual entry, `POST /api/create` replaces the MCP call. The remaining steps are identical.
 
 ### Request lifecycle
 
-```mermaid
-stateDiagram-v2
-    [*] --> Draft : Create
-    Draft --> Draft : Save edits
-    Draft --> Pending : Submit within budget
-    Pending --> Approved : Approve within current budget
-    Pending --> Rejected : Reject with reason
-    Approved --> [*]
-    Rejected --> [*]
-```
+![Draft requests can be edited and submitted. Finance approves within budget or rejects with a reason.](docs/lifecycle.svg)
 
 Only drafts can be edited. If approval fails because the budget changed, the request stays pending. Finance can reject it with a reason. A revised request needs a new quote reference if the original vendor and quote pair is still in the ledger.
 
